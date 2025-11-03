@@ -4,7 +4,7 @@ from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from models import db
 from config import Config
-from routes.invetory_management.products_routes import inventario_bp
+from routes.invetory_management.products_routes import inventory_bp
 from routes.invetory_management.categories_routes import categories_bp
 from routes.invetory_management.suppliers_routes import suppliers_bp
 from routes.sales_management.sale_items_routes import sale_items_bp 
@@ -25,7 +25,7 @@ db.init_app(app)
 app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
 # Registrar rutas de inventario
-app.register_blueprint(inventario_bp, url_prefix="/api/inventario")
+app.register_blueprint(inventory_bp, url_prefix="/api/inventario")
 app.register_blueprint(categories_bp, url_prefix="/api/categorias")
 app.register_blueprint(suppliers_bp, url_prefix="/api/proveedores")
 

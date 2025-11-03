@@ -11,7 +11,6 @@ instance/
 .env.*
 
 # === Configuración local ===
-config.py
 *.log
 
 

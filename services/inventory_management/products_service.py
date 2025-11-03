@@ -1,11 +1,11 @@
 from models.product import Product
 from models import db
 
-def listar_productos():
+def get_products():
     return Product.query.all()
 
-def registrar_producto(data):
-    nuevo = Product(
+def create_product(data):
+    new_product = Product(
         code=data['code'],
         name=data['name'],
         description=data.get('description', ''),
@@ -13,31 +13,32 @@ def registrar_producto(data):
         quantity=data['quantity'],
         minimum_stock=data.get('minimum_stock', 5),
         category_id=data.get('category_id'),
-        supplier_id=data.get('supplier_id')
+        supplier_id=data.get('supplier_id'),
+        tenant_id=data.get('tenant_id', None)
     )
-    db.session.add(nuevo)
+    db.session.add(new_product)
     db.session.commit()
-    return nuevo
+    return new_product
 
-def actualizar_producto(id, data):
-    producto = Product.query.get(id)
-    if not producto:
+def update_product(id, data):
+    product = Product.query.get(id)
+    if not product:
         return None
     for key, value in data.items():
-        setattr(producto, key, value)
+        setattr(product, key, value)
     db.session.commit()
-    return producto
+    return product
 
-def eliminar_producto(id):
-    producto = Product.query.get(id)
-    if producto:
-        db.session.delete(producto)
+def delete_product(id):
+    product = Product.query.get(id)
+    if product:
+        db.session.delete(product)
         db.session.commit()
-    return producto
+    return product
 
-def alertas_bajo_stock():
+def get_low_stock_alerts():
     return Product.query.filter(Product.quantity <= Product.minimum_stock).all()
 
 
-def obtener_producto_por_id(id):
+def get_product_by_id(id):
     return Product.query.get(id)
