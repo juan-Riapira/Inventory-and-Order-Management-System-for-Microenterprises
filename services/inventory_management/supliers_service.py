@@ -1,10 +1,10 @@
 from models import db
 from models.supplier import Supplier
 
-def list_suppliers():
+def get_suppliers():
     return Supplier.query.all()
 
-def register_supplier(data):
+def create_supplier(data):
     new_supplier = Supplier(
         name=data['name'],
         contact=data.get('contact', ''),
