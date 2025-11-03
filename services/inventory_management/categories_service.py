@@ -1,10 +1,10 @@
 from models.category import Category
 from models import db
 
-def list_categories():
+def get_categories():
     return Category.query.all()
 
-def register_category(data):
+def create_category(data):
     new_category = Category(
         name = data["name"],
         description = data.get("description", "")
@@ -14,20 +14,20 @@ def register_category(data):
     return new_category
 
 def update_category(id, data):
-    Category = Category.query.get(id)
-    if not Category:
+    category = Category.query.get(id)
+    if not category:
         return None
     for key, value in data.items():
-        setattr(Category, key, value)
+        setattr(category, key, value)
     db.session.commit()
-    return Category
+    return category
 
 def delete_category(id):
-    Category = Category.query.get(id)
-    if Category:
-        db.session.delete(Category)
+    category = Category.query.get(id)
+    if category:
+        db.session.delete(category)
         db.session.commit()
-    return Category
+    return category
 
 
 def get_category_by_id(id):
