@@ -1,10 +1,10 @@
 from models.sale import Sale
 from models import db
 
-def list_sales():
+def get_sales():
     return Sale.query.all()
 
-def register_sale(data):
+def create_sale(data):
     new_sale = Sale(
         customer_name=data['customer_name'],
         customer_email=data['customer_email'],
